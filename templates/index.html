@@ -1,0 +1,32 @@
+{{ define "full_page" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gin + HTMX</title>
+    <!-- 1. LOAD HTMX HERE -->
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js" integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V" crossorigin="anonymous"></script>
+
+    <style>body { font-family: sans-serif; padding: 2rem; }</style>
+</head>
+<body>
+    <h1>My Counter App</h1>
+    <hr>
+    <!-- This div is the target for HTMX updates -->
+    <div id="counter-display">
+        {{ template "counter_partial" . }}
+    </div>
+</body>
+</html>
+{{ end }}
+
+{{ define "counter_partial" }}
+    <p>Current Count: <strong>{{ .Count }}</strong></p>
+    <!-- HTMX will POST to /increment and replace the #counter-display div -->
+    <button hx-post="/increment" 
+            hx-target="#counter-display" 
+            hx-swap="innerHTML">
+        +1 Increment
+    </button>
+{{ end }}
+
